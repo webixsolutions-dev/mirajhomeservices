@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.mirajhomeservices\.com$ [NC]
+RewriteRule ^ https://mirajhomeservices.com%{REQUEST_URI} [R=301,L,NE]

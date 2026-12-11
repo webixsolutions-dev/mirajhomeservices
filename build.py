@@ -33,6 +33,7 @@ SITE_NAV = (
 )
 HOME_AREAS = ("DHA", "Bahria Town Lahore", "Johar Town", "Gulberg", "Model Town", "Wapda Town",
               "Allama Iqbal Town", "Lahore Cantt")
+FOOTER_AREAS = HOME_AREAS[:5]
 AREA_GROUPS = {
     "DHA": ("DHA Phase 9 Prism", "DHA Rahbar"),
     "Askari": ("Askari", "Askari 10", "Askari 11"),
@@ -482,7 +483,7 @@ def site_footer(active, preview):
     for title, keys in service_groups:
         items = "".join(f'<a href="{service_url(BY_KEY[key])}">{e(BY_KEY[key]["name"])}</a>' for key in keys if key in BY_KEY)
         links.append(f'<div><h2>{title}</h2>{items}</div>')
-    areas = "".join(f'<a href="{area_link(area, preview)}">{e(area)}</a>' for area in HOME_AREAS)
+    areas = "".join(f'<a href="{area_link(area, preview)}">{e(area)}</a>' for area in FOOTER_AREAS)
     return f'''
 <footer class="home-footer">
   <div class="wrap">
@@ -501,7 +502,7 @@ def site_footer(active, preview):
     <div class="footer-columns">
       {"".join(links)}
       <div><h2>Company</h2><a href="/about/">About Miraj</a><a href="/pricing/">Pricing &amp; warranty</a><a href="/services/">All services</a><a {booking_attributes(active if service else None)}>Book a visit</a><a href="/book-visit/#contact-inquiry">Contact</a><a href="/faq/">FAQ</a></div>
-      <div><h2>Areas</h2>{areas}<a href="/areas/">All Lahore areas</a></div>
+      <div><h2>Areas</h2>{areas}<a class="footer-all-areas" href="/areas/">All Lahore areas <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
   <div class="footer-legal"><div class="wrap"><span>© 2026 Miraj Home Services · Lahore, Pakistan · Rs 500 visit fee · 15-day warranty · 24/7 emergency</span><span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="{SITEMAP_PATH}">Sitemap</a></span></div></div>
@@ -1312,7 +1313,9 @@ def sitemap_page(groups, preview):
 
 def write_xml_sitemap(destination, root, entry, paths):
     locations = "".join(f"  <{entry}><loc>{xml(ORIGIN + path)}</loc></{entry}>\n" for path in paths)
+    stylesheet = '<?xml-stylesheet type="text/css" href="/assets/sitemap-index.css"?>\n' if root == "sitemapindex" else ""
     destination.write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n'
+                           f'{stylesheet}'
                            f'<{root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            f'{locations}</{root}>\n', encoding="utf-8")
 
@@ -1324,7 +1327,13 @@ def write_discovery_files(output, groups, preview):
         sitemap_urls.append(f"/{filename}")
     write_xml_sitemap(output / SITEMAP_INDEX, "sitemapindex", "sitemap", sitemap_urls)
     write_xml_sitemap(output / "sitemap.xml", "urlset", "url", (path for _, _, links in groups for _, path in links))
-    robots = "User-agent: *\nDisallow: /\n" if preview else f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/{SITEMAP_INDEX}\n"
+    if preview:
+        robots = "User-agent: *\nDisallow: /\n"
+    else:
+        agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User",
+                  "PerplexityBot", "Claude-SearchBot", "ClaudeBot", "*")
+        robots = "".join(f"User-agent: {agent}\nAllow: /\n\n" for agent in agents)
+        robots += f"Sitemap: {ORIGIN}/{SITEMAP_INDEX}\n"
     (output / "robots.txt").write_text(robots, encoding="utf-8")
     llms = output / "llms.txt"
     if preview:
@@ -1395,7 +1404,8 @@ def build(preview, output=None):
             old_page.unlink(missing_ok=True)
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    for source in [SRC / "homepage.css", SRC / "inner-pages.css", SRC / "homepage.js", SRC / "booking.css", SRC / "booking.js", *(SRC / "fonts").glob("*"), *(SRC / "media").glob("*")]:
+    for source in [SRC / "homepage.css", SRC / "inner-pages.css", SRC / "homepage.js", SRC / "booking.css", SRC / "booking.js",
+                   SRC / "sitemap-index.css", *(SRC / "fonts").glob("*"), *(SRC / "media").glob("*")]:
         if source.is_file():
             shutil.copyfile(source, assets / source.name)
     details = json.loads((SRC / "service-details.json").read_text())
@@ -1441,6 +1451,10 @@ def build(preview, output=None):
             (output / old_path.strip("/") / "index.html").unlink(missing_ok=True)
     (output / "404.html").write_text(not_found_page())
     write_discovery_files(output, groups, preview)
+    if preview:
+        (output / ".htaccess").unlink(missing_ok=True)
+    else:
+        shutil.copyfile(SRC / "hostinger.htaccess", output / ".htaccess")
 
 
 if __name__ == "__main__":
