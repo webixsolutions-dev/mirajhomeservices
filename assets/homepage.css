@@ -233,6 +233,8 @@ h3 { font-size: 1.21rem; letter-spacing: -.037em; }
 .footer-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; padding-block: 30px 38px; }
 .footer-columns h2 { margin-bottom: 11px; color: white; font-size: .84rem; text-transform: uppercase; letter-spacing: .07em; }
 .footer-columns a { display: block; color: #b9c6e0; padding-block: 2px; font-size: .92rem; }
+.footer-columns .footer-all-areas { color: var(--gold); font-weight: 800; }
+.footer-columns .footer-all-areas:hover { color: white; }
 .footer-overview p a { color: #e0ebff; }
 .footer-columns a:hover, .footer-legal a:hover, .footer-overview p a:hover { color: var(--gold); }
 .footer-legal { background: #041537; color: #b9c6e0; font-size: .81rem; }

@@ -1,0 +1,45 @@
+@namespace sitemap url("http://www.sitemaps.org/schemas/sitemap/0.9");
+
+sitemap|sitemapindex {
+  display: block;
+  max-width: 72.5rem;
+  margin: 2rem auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  color: #0a1f44;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+sitemap|sitemapindex::before {
+  display: block;
+  padding-bottom: .45rem;
+  border-bottom: .25rem solid #ffc72c;
+  content: "Miraj Home Services sitemap index";
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+sitemap|sitemapindex::after {
+  display: block;
+  margin-top: 1.25rem;
+  color: #41506e;
+  content: "Browse the website at https://mirajhomeservices.com/sitemap/";
+  overflow-wrap: anywhere;
+}
+
+sitemap|sitemap {
+  display: block;
+  padding: 1rem;
+  border-bottom: 1px solid #dce6f8;
+}
+
+sitemap|sitemap:first-of-type { margin-top: 1.25rem; }
+sitemap|sitemap:nth-of-type(even) { background: #eef3fc; }
+
+sitemap|loc {
+  display: block;
+  color: #0b3b8c;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
