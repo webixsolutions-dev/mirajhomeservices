@@ -1,8 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "",
-  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then python3 build.py --production --output dist; else python3 build.py --output dist; fi",
-  "outputDirectory": "dist",
-  "trailingSlash": true
-}
