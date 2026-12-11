@@ -273,7 +273,7 @@ def organization():
         "@id": ORIGIN + "/#business",
         "name": BUSINESS,
         "url": ORIGIN + "/",
-        "logo": ORIGIN + "/assets/miraj-pdf-logo.webp",
+        "logo": ORIGIN + "/assets/miraj-website-logo.png",
         "telephone": E164,
         "email": EMAIL,
         "description": "Same-day visits and 24/7 emergency service across Lahore. Rs 500 visit fee, 15-day warranty on work.",
@@ -377,9 +377,9 @@ def layout(*, active, path, title, description, main, preview, graph=None):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/miraj-home-shield.png" type="image/png">
+<link rel="icon" href="/assets/miraj-favicon.png" type="image/png" sizes="192x192">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/homepage.css">
+<link rel="stylesheet" href="/assets/homepage.css?v=miraj-wordmark">
 <link rel="stylesheet" href="/assets/booking.css">
 {inner_styles}
 <script type="application/ld+json">{structured}</script>
@@ -457,7 +457,7 @@ def site_header(active):
     <div><a href="mailto:{EMAIL}">{EMAIL}</a><a class="utility-phone" href="tel:{E164}">{PHONE}</a></div>
   </div></div>
   <div class="wrap home-nav-row">
-    <a href="/" class="wordmark"><img src="/assets/miraj-pdf-logo.webp" width="211" height="33" alt="Miraj Home Services"></a>
+    <a href="/" class="wordmark"><img src="/assets/miraj-website-logo.png" width="840" height="252" alt="Miraj Home Services"></a>
     <button class="home-menu" type="button" aria-expanded="false" aria-controls="home-nav">{icon("menu", "icon menu-open-icon")}{icon("close", "icon menu-close-icon")}<span>Menu</span></button>
     <nav class="home-nav" id="home-nav" aria-label="Main navigation">{"".join(links)}</nav>
     <div class="nav-actions">
@@ -489,7 +489,7 @@ def site_footer(active, preview):
   <div class="wrap">
     <div class="footer-overview">
       <div>
-        <a href="/" class="wordmark footer-mark"><img src="/assets/miraj-pdf-logo-dark.webp" width="245" height="40" alt="Miraj Home Services"></a>
+        <a href="/" class="wordmark footer-mark"><img src="/assets/miraj-website-logo-dark.png" width="840" height="252" alt="Miraj Home Services"></a>
         <p>Same-day visits and 24/7 emergency service across Lahore.</p>
         <p>A division of <a href="{PARENT}">{PARENT_NAME}</a>. Led by <a href="/about/#shakeel">{OWNER}</a>.</p>
       </div>
@@ -536,7 +536,7 @@ def lead_visual(*, eager=False):
         return f'<div class="lead-photo"><img src="/assets/{photo}" alt="{OWNER}, lead electrician at {BUSINESS}" {loading} decoding="async"></div>'
     return f'''
 <div class="lead-nameplate">
-  <img src="/assets/miraj-home-shield.png" width="90" height="96" alt="" aria-hidden="true">
+  <img src="/assets/miraj-favicon.png" width="90" height="90" alt="" aria-hidden="true">
   <div><p>Lead electrician</p><strong>{OWNER}</strong><span>9 years of electrical work</span></div>
 </div>'''
 
