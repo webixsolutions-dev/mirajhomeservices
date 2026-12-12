@@ -377,6 +377,7 @@ def layout(*, active, path, title, description, main, preview, graph=None):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/miraj-favicon.png" type="image/png" sizes="192x192">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/homepage.css?v=miraj-wordmark">
@@ -457,7 +458,7 @@ def site_header(active):
     <div><a href="mailto:{EMAIL}">{EMAIL}</a><a class="utility-phone" href="tel:{E164}">{PHONE}</a></div>
   </div></div>
   <div class="wrap home-nav-row">
-    <a href="/" class="wordmark"><img src="/assets/miraj-website-logo.png" width="840" height="252" alt="Miraj Home Services"></a>
+    <a href="/" class="wordmark"><img src="/assets/miraj-website-logo.png" width="1440" height="440" alt="Miraj Home Services"></a>
     <button class="home-menu" type="button" aria-expanded="false" aria-controls="home-nav">{icon("menu", "icon menu-open-icon")}{icon("close", "icon menu-close-icon")}<span>Menu</span></button>
     <nav class="home-nav" id="home-nav" aria-label="Main navigation">{"".join(links)}</nav>
     <div class="nav-actions">
@@ -489,7 +490,7 @@ def site_footer(active, preview):
   <div class="wrap">
     <div class="footer-overview">
       <div>
-        <a href="/" class="wordmark footer-mark"><img src="/assets/miraj-website-logo-dark.png" width="840" height="252" alt="Miraj Home Services"></a>
+        <a href="/" class="wordmark footer-mark"><img src="/assets/miraj-website-logo-dark.png" width="1440" height="440" alt="Miraj Home Services"></a>
         <p>Same-day visits and 24/7 emergency service across Lahore.</p>
         <p>A division of <a href="{PARENT}">{PARENT_NAME}</a>. Led by <a href="/about/#shakeel">{OWNER}</a>.</p>
       </div>
@@ -1408,6 +1409,7 @@ def build(preview, output=None):
                    SRC / "sitemap-index.css", *(SRC / "fonts").glob("*"), *(SRC / "media").glob("*")]:
         if source.is_file():
             shutil.copyfile(source, assets / source.name)
+    shutil.copyfile(SRC / "favicon.ico", output / "favicon.ico")
     details = json.loads((SRC / "service-details.json").read_text())
     for service in SERVICES:
         key = service["key"]
